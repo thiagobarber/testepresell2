@@ -1,196 +1,2239 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f3ee">
-  <meta name="description" content="Conheça o Curso de Cejas e descubra como valorizar ainda mais o seu olhar.">
-  <title>Curso de Cejas</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VSL Page Builder Pro — Construtor de Páginas VSL de Alta Conversão</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Merriweather:wght@400;700&family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- HLS.js for .m3u8 streaming preview -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
 
   <style>
-    :root {
-      --fundo: #f8f3ee;
-      --texto: #342724;
-      --destaque: #a86152;
-      --destaque-escuro: #8d4c40;
-      --branco: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      min-height: 100vh;
-      min-height: 100svh;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--texto);
-      background:
-        radial-gradient(circle at 12% 12%, rgba(213, 166, 151, 0.22), transparent 32%),
-        radial-gradient(circle at 88% 85%, rgba(190, 137, 119, 0.16), transparent 30%),
-        var(--fundo);
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
     }
 
-    .pagina {
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 56px 24px;
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+    /* Pulsing Unmute Ring */
+    .vsl-sound-pulse {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75);
+      animation: pulseRing 1.8s infinite cubic-bezier(0.66, 0, 0, 1);
+    }
+    @keyframes pulseRing {
+      to { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); }
     }
 
-    .conteudo {
-      width: 100%;
-      max-width: 960px;
-      text-align: center;
+    /* CTA Animations */
+    @keyframes ctaPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-cta-pulse {
+      animation: ctaPulse 1.8s infinite ease-in-out;
     }
 
-    h1 {
-      margin-bottom: 32px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.4rem, 6vw, 4.6rem);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
+    @keyframes ctaShimmer {
+      0% { transform: translateX(-100%) skewX(-20deg); }
+      100% { transform: translateX(250%) skewX(-20deg); }
     }
-
-    h1 span {
-      display: block;
-      margin-top: 8px;
-      color: var(--destaque);
-      font-size: 0.48em;
-      font-style: italic;
-      letter-spacing: -0.015em;
-    }
-
-    .video {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 22px;
-      background: #211a18;
-      box-shadow:
-        0 24px 70px rgba(74, 46, 38, 0.17),
-        0 4px 16px rgba(74, 46, 38, 0.08);
-    }
-
-    .video iframe {
+    .cta-shimmer-bar {
       position: absolute;
-      inset: 0;
-      display: block;
+      top: 0; left: 0; width: 40%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: ctaShimmer 2.5s infinite;
+    }
+
+    /* Color Input Reset */
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+  </style>
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP EDITOR HEADER BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="h-16 shrink-0 bg-[#111115] border-b border-zinc-800/90 px-3 sm:px-5 flex items-center justify-between gap-2 z-40">
+    <!-- Brand & Project Selector -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/20">
+        <i data-lucide="layout-template" class="w-5 h-5 text-white"></i>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white truncate">VSL Page Builder <span class="text-emerald-400">Pro</span></span>
+          <span class="hidden xl:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">PageSpeed 99+</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input id="project-name-input" type="text" value="Minha Página VSL 01" oninput="state.projectName = this.value"
+            class="bg-transparent text-[11px] text-zinc-400 hover:text-zinc-200 focus:text-white outline-none border-b border-transparent focus:border-emerald-500 w-36 sm:w-48 truncate" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Viewport Toggle (Desktop vs Mobile 390px) -->
+    <div class="hidden md:flex items-center gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+      <button type="button" onclick="setPreviewDevice('desktop')" id="btn-device-desktop" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition-all">
+        <i data-lucide="monitor" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span>Desktop</span>
+      </button>
+      <button type="button" onclick="setPreviewDevice('mobile')" id="btn-device-mobile" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all">
+        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span>Mobile (390px)</span>
+      </button>
+    </div>
+
+    <!-- Right Actions: Saved Projects, Save & GENERATE HTML -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <button type="button" onclick="openProjectsModal()" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-medium flex items-center gap-1.5 transition-colors" title="Meus Projetos Salvos">
+        <i data-lucide="folder-open" class="w-4 h-4 text-sky-400"></i>
+        <span class="hidden sm:inline">Projetos</span>
+      </button>
+
+      <button type="button" onclick="saveProjectToStorage()" class="p-2 sm:px-3.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors" title="Salvar Projeto no Navegador">
+        <i data-lucide="save" class="w-4 h-4 text-emerald-400"></i>
+        <span class="hidden sm:inline">Salvar Projeto</span>
+      </button>
+
+      <button type="button" onclick="openExportModal()" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer">
+        <i data-lucide="code-2" class="w-4 h-4"></i>
+        <span>GERAR CÓDIGO HTML</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SPLIT-SCREEN WORKSPACE (LEFT EDITOR + RIGHT LIVE PREVIEW)             -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
+
+    <!-- =================================================================== -->
+    <!-- LEFT PANEL: VISUAL EDITOR WITH 5 ORGANIZED TABS                     -->
+    <!-- =================================================================== -->
+    <aside class="w-full lg:w-[440px] xl:w-[470px] shrink-0 bg-[#111115] border-b lg:border-b-0 lg:border-r border-zinc-800 flex flex-col lg:h-full">
+
+      <!-- 5 Editor Tabs Navigation -->
+      <div class="grid grid-cols-5 gap-1 p-2 bg-zinc-950/90 border-b border-zinc-800 shrink-0">
+        <button type="button" onclick="switchEditorTab('design')" id="etab-design" class="editor-tab flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold bg-zinc-800 text-white transition-all">
+          <i data-lucide="palette" class="w-4 h-4 mb-1 text-emerald-400"></i>
+          <span>Design</span>
+        </button>
+        <button type="button" onclick="switchEditorTab('copy')" id="etab-copy" class="editor-tab flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-medium text-zinc-400 hover:text-white transition-all">
+          <i data-lucide="type" class="w-4 h-4 mb-1 text-sky-400"></i>
+          <span>Copy</span>
+        </button>
+        <button type="button" onclick="switchEditorTab('video')" id="etab-video" class="editor-tab flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-medium text-zinc-400 hover:text-white transition-all">
+          <i data-lucide="play-circle" class="w-4 h-4 mb-1 text-amber-400"></i>
+          <span>Vídeo</span>
+        </button>
+        <button type="button" onclick="switchEditorTab('cta')" id="etab-cta" class="editor-tab flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-medium text-zinc-400 hover:text-white transition-all">
+          <i data-lucide="mouse-pointer-click" class="w-4 h-4 mb-1 text-purple-400"></i>
+          <span>Oferta/CTA</span>
+        </button>
+        <button type="button" onclick="switchEditorTab('footer')" id="etab-footer" class="editor-tab flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-medium text-zinc-400 hover:text-white transition-all">
+          <i data-lucide="shield-check" class="w-4 h-4 mb-1 text-rose-400"></i>
+          <span>Rodapé</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Tab Controls Container -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: DESIGN & IDIOMA                                          -->
+        <!-- =============================================================== -->
+        <div id="panel-design" class="editor-panel space-y-5">
+          <!-- Idioma da Página -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Idioma da Página</span>
+              </label>
+              <span class="text-[10px] text-zinc-500">Traduz labels & políticas</span>
+            </div>
+            <select id="inp-lang" onchange="changeLanguage(this.value)" class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+              <option value="pt-BR">🇧🇷 Português (Brasil)</option>
+              <option value="es">🇪🇸 Español (LATAM / España)</option>
+              <option value="en-US">🇺🇸 English (US / Global)</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="de">🇩🇪 Deutsch</option>
+            </select>
+          </div>
+
+          <!-- Tipo de Design / Presets -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>Tipo de Design (Temas Prontos)</span>
+            </label>
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" onclick="applyThemePreset('dark-ultra')" id="theme-btn-dark-ultra" class="theme-preset-btn flex items-center justify-between p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-left transition-all">
+                <div>
+                  <span class="block text-xs font-bold text-white">1. Dark Ultra-Conversão</span>
+                  <span class="block text-[11px] text-zinc-400">Fundo grafite profundo, alto contraste, neon sutil</span>
+                </div>
+                <div class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full bg-[#09090b] border border-zinc-600"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#10b981]"></span>
+                </div>
+              </button>
+
+              <button type="button" onclick="applyThemePreset('clean-clinical')" id="theme-btn-clean-clinical" class="theme-preset-btn flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-950/70 hover:border-zinc-700 text-left transition-all">
+                <div>
+                  <span class="block text-xs font-bold text-white">2. Clean Clinical / Saúde</span>
+                  <span class="block text-[11px] text-zinc-400">Branco gelo, azul/verde confiança (ideal Nutra/Saúde)</span>
+                </div>
+                <div class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full bg-[#f8fafc] border border-zinc-400"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#0284c7]"></span>
+                </div>
+              </button>
+
+              <button type="button" onclick="applyThemePreset('luxury-gold')" id="theme-btn-luxury-gold" class="theme-preset-btn flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-950/70 hover:border-zinc-700 text-left transition-all">
+                <div>
+                  <span class="block text-xs font-bold text-white">3. Luxury Gold / High-Ticket</span>
+                  <span class="block text-[11px] text-zinc-400">Preto fosco elegante com dourado metálico</span>
+                </div>
+                <div class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full bg-[#0c0a09] border border-zinc-600"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#eab308]"></span>
+                </div>
+              </button>
+
+              <button type="button" onclick="applyThemePreset('purple-modern')" id="theme-btn-purple-modern" class="theme-preset-btn flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-950/70 hover:border-zinc-700 text-left transition-all">
+                <div>
+                  <span class="block text-xs font-bold text-white">4. Roxo / Pink Moderno</span>
+                  <span class="block text-[11px] text-zinc-400">Roxo escuro vibrante com rosa neon (Estética/Beleza)</span>
+                </div>
+                <div class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full bg-[#13091f] border border-zinc-600"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#ec4899]"></span>
+                </div>
+              </button>
+
+              <button type="button" onclick="applyThemePreset('minimal-direct')" id="theme-btn-minimal-direct" class="theme-preset-btn flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-950/70 hover:border-zinc-700 text-left transition-all">
+                <div>
+                  <span class="block text-xs font-bold text-white">5. Minimalista Direto (USA Style)</span>
+                  <span class="block text-[11px] text-zinc-400">Fundo branco puro, foco 100% na headline e vídeo</span>
+                </div>
+                <div class="flex gap-1">
+                  <span class="w-4 h-4 rounded-full bg-[#ffffff] border border-zinc-400"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#dc2626]"></span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paleta de Cores Personalizável -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 block">Paleta de Cores Personalizada</label>
+            <div class="grid grid-cols-2 gap-3" id="color-pickers-grid">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Tipografia & Largura -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 block">Tipografia & Largura da Página</label>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Fonte Principal</label>
+                <select id="inp-font" onchange="updateState('fontFamily', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <option value="Inter">Inter (Moderna)</option>
+                  <option value="Montserrat">Montserrat (Impacto)</option>
+                  <option value="Poppins">Poppins (Geométrica)</option>
+                  <option value="Roboto">Roboto (Clássica)</option>
+                  <option value="Merriweather">Merriweather (Editorial)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Largura Máxima</label>
+                <select id="inp-maxwidth" onchange="updateState('maxWidth', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <option value="720px">Compacto (720px)</option>
+                  <option value="860px" selected>Padrão VSL (860px)</option>
+                  <option value="1024px">Amplo (1024px)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: CONTEÚDO & COPY                                          -->
+        <!-- =============================================================== -->
+        <div id="panel-copy" class="editor-panel hidden space-y-5">
+          <!-- Barra de Urgência no Topo -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Barra de Urgência (Topo)</label>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="inp-topbar-enabled" checked onchange="updateState('topBarEnabled', this.checked)" class="sr-only peer">
+                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+            <input type="text" id="inp-topbar-text" oninput="updateState('topBarText', this.value)"
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+
+          <!-- Pré-Headline / Tag -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Pré-Headline / Tag Superior</label>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="inp-prehead-enabled" checked onchange="updateState('preHeadEnabled', this.checked)" class="sr-only peer">
+                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+            <input type="text" id="inp-prehead-text" oninput="updateState('preHeadText', this.value)"
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+
+          <!-- Título Principal (Headline) -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Título Principal (Headline)</label>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono">Use *palavra* para destacar</span>
+            </div>
+            <textarea id="inp-headline" rows="3" oninput="updateState('headline', this.value)"
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl p-3 text-sm font-semibold text-white outline-none resize-none"></textarea>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-zinc-400">Tamanho da Headline:</span>
+              <select id="inp-headline-size" onchange="updateState('headlineSize', this.value)" class="bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-white">
+                <option value="sm">Compacto (24px - 30px)</option>
+                <option value="md" selected>Padrão (28px - 38px)</option>
+                <option value="lg">Gigante (32px - 44px)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Subtítulo (Subheadline) -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 block">Subtítulo (Subheadline)</label>
+            <textarea id="inp-subheadline" rows="2" oninput="updateState('subheadline', this.value)"
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl p-3 text-xs text-white outline-none resize-none"></textarea>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Posição do Subtítulo</label>
+                <select id="inp-sub-pos" onchange="updateState('subPosition', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                  <option value="above" selected>Acima do Vídeo</option>
+                  <option value="below">Abaixo do Vídeo</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Tamanho</label>
+                <select id="inp-sub-size" onchange="updateState('subSize', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                  <option value="15px">Pequeno (15px)</option>
+                  <option value="18px" selected>Médio (18px)</option>
+                  <option value="21px">Grande (21px)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Micro-copy abaixo do vídeo -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 block">Micro-copy Abaixo do Vídeo</label>
+            <input type="text" id="inp-microcopy" oninput="updateState('microcopy', this.value)"
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: VÍDEO & PLAYER VSL                                       -->
+        <!-- =============================================================== -->
+        <div id="panel-video" class="editor-panel hidden space-y-5">
+          <!-- Tipo de Fonte -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 block">Tipo de Fonte do Vídeo</label>
+            <div class="grid grid-cols-2 gap-1.5 p-1 bg-zinc-950 rounded-xl border border-zinc-800">
+              <button type="button" onclick="setVideoType('direct')" id="vtype-direct" class="py-2 px-2 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition-all">
+                Link Direto (.mp4 / .m3u8)
+              </button>
+              <button type="button" onclick="setVideoType('embed')" id="vtype-embed" class="py-2 px-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all">
+                Embed / Iframe (Vturb/YT)
+              </button>
+            </div>
+
+            <!-- Direct URL Input -->
+            <div id="vsource-direct-box" class="space-y-2">
+              <label class="block text-[11px] text-zinc-400">URL Direta do Arquivo de Vídeo (.mp4 ou .m3u8)</label>
+              <input type="url" id="inp-video-url" oninput="updateState('videoUrl', this.value)" placeholder="https://.../sua-vsl.mp4"
+                class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none" />
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" onclick="loadSampleVideo('mp4')" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors">
+                  Demo MP4
+                </button>
+                <button type="button" onclick="loadSampleVideo('hls')" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors">
+                  Demo HLS (.m3u8)
+                </button>
+              </div>
+            </div>
+
+            <!-- Embed URL / Code Input -->
+            <div id="vsource-embed-box" class="hidden space-y-2">
+              <label class="block text-[11px] text-zinc-400">URL de Embed (YouTube, Vimeo, Panda, Vturb) ou Código Iframe</label>
+              <textarea id="inp-video-embed" rows="3" oninput="updateState('videoEmbed', this.value)" placeholder="https://www.youtube.com/embed/SEU_ID ou cole o <iframe>"
+                class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl p-2.5 text-xs font-mono text-white outline-none resize-none"></textarea>
+            </div>
+
+            <!-- Aspect Ratio -->
+            <div class="pt-1">
+              <label class="block text-[11px] text-zinc-400 mb-1.5">Proporção do Player (Aspect Ratio)</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setAspectRatio('16:9')" id="ar-16-9" class="ar-btn py-2 px-2 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-300 text-xs font-semibold">
+                  16:9 Widescreen
+                </button>
+                <button type="button" onclick="setAspectRatio('9:16')" id="ar-9-16" class="ar-btn py-2 px-2 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-400 text-xs font-medium">
+                  9:16 Vertical
+                </button>
+                <button type="button" onclick="setAspectRatio('1:1')" id="ar-1-1" class="ar-btn py-2 px-2 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-400 text-xs font-medium">
+                  1:1 Quadrado
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controles VSL Inteligentes -->
+          <div id="vsl-smart-controls-card" class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Controles VSL Inteligentes</label>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Alta Retenção</span>
+            </div>
+
+            <!-- Autoplay Mudo + Overlay -->
+            <div class="flex items-center justify-between py-1.5 border-b border-zinc-800/80">
+              <div class="pr-2">
+                <p class="text-xs font-semibold text-zinc-200">Autoplay Mudo + Overlay Pulsante</p>
+                <p class="text-[11px] text-zinc-500">Reinicia do 00:00 com som ao clicar</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="inp-v-autoplay" checked onchange="updateState('vAutoplay', this.checked)" class="sr-only peer">
+                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+
+            <!-- Overlay Text Inputs -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-zinc-400 mb-1">Texto Superior Overlay</label>
+                <input type="text" id="inp-v-ovtop" oninput="updateState('vOverlayTop', this.value)"
+                  class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-zinc-400 mb-1">Texto Inferior Overlay</label>
+                <input type="text" id="inp-v-ovbot" oninput="updateState('vOverlayBottom', this.value)"
+                  class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+              </div>
+            </div>
+
+            <!-- Smart Progress Bar -->
+            <div class="flex items-center justify-between py-1.5 border-b border-zinc-800/80">
+              <div class="pr-2">
+                <p class="text-xs font-semibold text-zinc-200">Smart Progress Bar</p>
+                <p class="text-[11px] text-zinc-500">Rápida no início e lenta no final</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="inp-v-smartbar" checked onchange="updateState('vSmartBar', this.checked)" class="sr-only peer">
+                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+
+            <!-- Anti-skip -->
+            <div class="flex items-center justify-between py-1">
+              <div class="pr-2">
+                <p class="text-xs font-semibold text-zinc-200">Bloquear Avanço & Controles Nativos</p>
+                <p class="text-[11px] text-zinc-500">Impede que o visitante pule o vídeo</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="inp-v-antiskip" checked onchange="updateState('vAntiSkip', this.checked)" class="sr-only peer">
+                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: OFERTA & CTA (BOTÃO)                                     -->
+        <!-- =============================================================== -->
+        <div id="panel-cta" class="editor-panel hidden space-y-5">
+          <!-- Texto & Link do Botão -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 block">Botão Principal de Ação (CTA)</label>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Texto do Botão CTA</label>
+              <input type="text" id="inp-cta-text" oninput="updateState('ctaText', this.value)"
+                class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Subtexto dentro do Botão (Opcional)</label>
+              <input type="text" id="inp-cta-subtext" oninput="updateState('ctaSubtext', this.value)"
+                class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Link de Checkout / Destino</label>
+              <input type="url" id="inp-cta-url" oninput="updateState('ctaUrl', this.value)" placeholder="https://pay.cakto.com.br/..."
+                class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none" />
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-zinc-300">Abrir em nova aba (_blank)</span>
+              <input type="checkbox" id="inp-cta-newtab" onchange="updateState('ctaNewTab', this.checked)" class="rounded accent-emerald-500 w-4 h-4">
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-zinc-300">Repasse automático de UTMs (?utm_source...)</span>
+              <input type="checkbox" id="inp-cta-utm" checked onchange="updateState('ctaPassUtm', this.checked)" class="rounded accent-emerald-500 w-4 h-4">
+            </div>
+          </div>
+
+          <!-- Estilo Visual do Botão -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 block">Estilo & Animações do Botão</label>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label class="flex items-center gap-1.5 bg-zinc-950 p-2 rounded-xl border border-zinc-800 cursor-pointer">
+                <input type="checkbox" id="inp-cta-pulse" checked onchange="updateState('ctaPulse', this.checked)" class="accent-emerald-500">
+                <span>Pulsar</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-zinc-950 p-2 rounded-xl border border-zinc-800 cursor-pointer">
+                <input type="checkbox" id="inp-cta-shimmer" checked onchange="updateState('ctaShimmer', this.checked)" class="accent-emerald-500">
+                <span>Brilho</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-zinc-950 p-2 rounded-xl border border-zinc-800 cursor-pointer">
+                <input type="checkbox" id="inp-cta-neon" checked onchange="updateState('ctaNeon', this.checked)" class="accent-emerald-500">
+                <span>Neon</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Tamanho</label>
+                <select id="inp-cta-size" onchange="updateState('ctaSize', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="md">Médio</option>
+                  <option value="lg" selected>Grande (Recomendado)</option>
+                  <option value="xl">Extra Grande</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Arredondamento</label>
+                <select id="inp-cta-radius" onchange="updateState('ctaRadius', this.value)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="8px">Suave (8px)</option>
+                  <option value="14px" selected>Moderno (14px)</option>
+                  <option value="9999px">Pílula (100%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delay do Pitch -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Delay do Pitch (Segundos)</label>
+              <span class="text-[11px] font-mono text-amber-400">0 = Imediato</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="number" id="inp-cta-delay" min="0" max="10800" value="0" oninput="updateState('ctaDelay', parseInt(this.value, 10) || 0)"
+                class="w-28 bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm font-mono text-white outline-none" />
+              <button type="button" onclick="forceRevealCtaInPreview()" class="flex-1 py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold transition-colors">
+                Simular Delay / Mostrar CTA Agora
+              </button>
+            </div>
+          </div>
+
+          <!-- Bloco de Oferta & Garantia -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Bloco de Oferta & Garantia</label>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="inp-offer-enabled" checked onchange="updateState('offerBlockEnabled', this.checked)" class="sr-only peer">
+                <div class="w-9 h-5 bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Preço Âncora ("De...")</label>
+                <input type="text" id="inp-offer-old" oninput="updateState('offerOldPrice', this.value)"
+                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Selo de Garantia</label>
+                <input type="text" id="inp-offer-guarantee" oninput="updateState('offerGuarantee', this.value)"
+                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Preço Atual em Destaque</label>
+              <input type="text" id="inp-offer-current" oninput="updateState('offerCurrentPrice', this.value)"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs font-semibold text-white outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: RODAPÉ & POLÍTICAS                                       -->
+        <!-- =============================================================== -->
+        <div id="panel-footer" class="editor-panel hidden space-y-5">
+          <!-- Dados da Empresa / Marca -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 block">Identificação & Suporte</label>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Nome da Marca / Empresa</label>
+                <input type="text" id="inp-brand-name" oninput="updateState('brandName', this.value)"
+                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">CNPJ / Registro (Opcional)</label>
+                <input type="text" id="inp-brand-doc" oninput="updateState('brandDoc', this.value)" placeholder="00.000.000/0001-00"
+                  class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">E-mail de Suporte</label>
+              <input type="email" id="inp-support-email" oninput="updateState('supportEmail', this.value)"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Aviso Legal / Disclaimer (Facebook & Google Ads)</label>
+              <textarea id="inp-disclaimer" rows="3" oninput="updateState('disclaimer', this.value)"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white outline-none resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Editor Completo de Políticas & Modais -->
+          <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Textos dos Modais Legais</label>
+              <span class="text-[10px] text-emerald-400">Abrem na própria página</span>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">1. Políticas de Privacidade</label>
+              <textarea id="inp-policy-privacy" rows="4" oninput="updateState('privacyText', this.value)"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-zinc-300 outline-none resize-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">2. Termos de Uso</label>
+              <textarea id="inp-policy-terms" rows="4" oninput="updateState('termsText', this.value)"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-zinc-300 outline-none resize-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">3. Contato / Aviso Legal</label>
+              <textarea id="inp-policy-contact" rows="3" oninput="updateState('contactText', this.value)"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-zinc-300 outline-none resize-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- RIGHT PANEL: LIVE INTERACTIVE VSL PAGE PREVIEW                      -->
+    <!-- =================================================================== -->
+    <main class="flex-1 bg-zinc-950 flex flex-col lg:h-full overflow-hidden">
+      <!-- Preview Sub-toolbar -->
+      <div class="h-11 shrink-0 bg-zinc-900/80 border-b border-zinc-800 px-4 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-semibold text-zinc-200">Live Preview em Tempo Real</span>
+          <span id="preview-size-label" class="hidden sm:inline text-[11px] font-mono text-zinc-500">(Desktop 100%)</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="resetPreviewSimulation()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-medium transition-colors">
+            <i data-lucide="rotate-ccw" class="w-3 h-3 text-emerald-400"></i>
+            <span>Reiniciar Vídeo & Delay</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview Canvas Area -->
+      <div class="flex-1 overflow-y-auto p-3 sm:p-6 flex justify-center items-start bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:18px_18px]">
+        <!-- Simulated Browser Frame -->
+        <div id="preview-browser-frame" class="w-full transition-all duration-300 rounded-2xl overflow-hidden shadow-2xl border border-zinc-800 flex flex-col min-h-[680px]">
+          <!-- Fake Browser Chrome Bar -->
+          <div class="h-8 bg-zinc-900 border-b border-zinc-800 px-3 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <div class="px-3 py-0.5 rounded bg-zinc-950 text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 max-w-[240px] sm:max-w-xs truncate">
+              <i data-lucide="lock" class="w-2.5 h-2.5 text-emerald-400 shrink-0"></i>
+              <span class="truncate">https://sua-oferta-oficial.com.br</span>
+            </div>
+            <div class="w-10"></div>
+          </div>
+
+          <!-- ACTUAL LIVE VSL PAGE RENDER AREA -->
+          <div id="live-page-root" class="flex-1 flex flex-col justify-between transition-colors duration-200 relative">
+            <!-- Rendered dynamically via renderLivePreview() -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: GERADOR DE CÓDIGO HTML COMPLETO & DOWNLOAD                   -->
+  <!-- ===================================================================== -->
+  <div id="export-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="bg-[#111115] border border-zinc-800 rounded-2xl max-w-3xl w-full p-5 sm:p-6 space-y-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <i data-lucide="rocket" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">Código HTML Completo da Página VSL</h3>
+            <p class="text-xs text-zinc-400">100% autossuficiente, zero dependências pesadas (PageSpeed 99+), pronto para hospedar.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeExportModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Action Buttons Top -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" onclick="copyGeneratedHtml()" class="py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span>Copiar Código Completo (1 Clique)</span>
+        </button>
+
+        <button type="button" onclick="downloadIndexHtml()" class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+          <span>Baixar index.html</span>
+        </button>
+      </div>
+
+      <!-- Code Output Box -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-[11px] text-zinc-400">
+          <span>Código-fonte HTML5 + CSS3 + JS Inline (inclui repasse de UTMs, Smart Bar, Delay CTA e Modais Legais)</span>
+          <span id="export-code-size" class="font-mono text-emerald-400">0 KB</span>
+        </div>
+        <textarea id="export-html-textarea" rows="12" readonly class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs font-mono text-emerald-300 outline-none resize-none leading-relaxed"></textarea>
+      </div>
+
+      <!-- Hosting Quick Guide -->
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 space-y-2">
+        <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+          <i data-lucide="cloud-upload" class="w-4 h-4 text-sky-400"></i>
+          <span>Como colocar sua página no ar gratuitamente em 30 segundos:</span>
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] text-zinc-400 pt-1">
+          <div class="bg-zinc-950 p-2.5 rounded-lg border border-zinc-800/80">
+            <strong class="text-white block mb-0.5">1. Netlify Drop</strong>
+            Clique em <em>Baixar index.html</em>, coloque em uma pasta e arraste para <strong>app.netlify.com/drop</strong>.
+          </div>
+          <div class="bg-zinc-950 p-2.5 rounded-lg border border-zinc-800/80">
+            <strong class="text-white block mb-0.5">2. Vercel</strong>
+            Suba o arquivo <code class="text-emerald-400">index.html</code> em um repositório no GitHub e importe na <strong>vercel.com</strong>.
+          </div>
+          <div class="bg-zinc-950 p-2.5 rounded-lg border border-zinc-800/80">
+            <strong class="text-white block mb-0.5">3. GitHub Pages</strong>
+            Crie um repositório público, envie o <code class="text-emerald-400">index.html</code> e ative o <em>Pages</em> nas configurações.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PROJETOS SALVOS (LOCALSTORAGE)                               -->
+  <!-- ===================================================================== -->
+  <div id="projects-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#111115] border border-zinc-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="folder-kanban" class="w-4 h-4 text-sky-400"></i>
+          <span>Meus Projetos VSL Salvos</span>
+        </h3>
+        <button type="button" onclick="closeProjectsModal()" class="p-1 rounded-lg text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="saved-projects-list" class="space-y-2">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: PREVIEW DOS MODAIS LEGAIS (PRIVACIDADE / TERMOS / CONTATO)   -->
+  <!-- ===================================================================== -->
+  <div id="legal-preview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-white text-zinc-900 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+        <h3 id="legal-modal-title" class="text-lg font-bold text-zinc-900">Políticas de Privacidade</h3>
+        <button type="button" onclick="closeLegalPreviewModal()" class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="text-sm text-zinc-700 leading-relaxed whitespace-pre-line"></div>
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="closeLegalPreviewModal()" class="px-4 py-2 rounded-xl bg-zinc-900 text-white text-xs font-semibold">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    lucide.createIcons();
+
+    const PROJECTS_STORAGE_KEY = 'vsl_page_builder_pro_projects_v1';
+
+    // Dicionário de Traduções Automáticas
+    const I18N = {
+      'pt-BR': {
+        topBarText: 'ATENÇÃO: Assista este vídeo até o final antes que saia do ar',
+        preHeadText: 'DESCOBERTA CIENTÍFICA REVELADA',
+        headline: 'O Método Simples de 3 Passos Para *Destravar Seus Resultados* Ainda Esta Semana',
+        subheadline: 'Sem precisar gastar fortunas ou seguir rotinas complicadas. Assista à apresentação curta abaixo.',
+        microcopy: '🔊 Verifique se o som do seu dispositivo está ligado',
+        vOverlayTop: 'Seu vídeo já começou',
+        vOverlayBottom: 'Clique para ativar o som',
+        ctaText: 'QUERO GARANTIR MINHA VAGA AGORA',
+        ctaSubtext: 'Acesso imediato • Compra 100% segura',
+        offerOldPrice: 'De R$ 297,00',
+        offerCurrentPrice: 'Por apenas 12x de R$ 19,70 ou R$ 197 à vista',
+        offerGuarantee: 'Garantia incondicional de 7 dias • Risco Zero',
+        privacyLabel: 'Políticas de Privacidade',
+        termsLabel: 'Termos de Uso',
+        contactLabel: 'Contato & Aviso Legal',
+        rightsLabel: 'Todos os direitos reservados.',
+        disclaimer: 'Este site não é afiliado ao Facebook, Google ou qualquer entidade dessas empresas. Depois que você sair do Facebook ou Google, a responsabilidade não é deles e sim do nosso site. Os resultados podem variar de pessoa para pessoa.',
+        privacyText: 'Valorizamos a sua privacidade. Todas as informações coletadas nesta página (como nome e e-mail no momento da compra) são utilizadas exclusivamente para processar seu pedido, liberar o acesso ao produto digital e enviar comunicações de suporte. Não vendemos ou compartilhamos seus dados com terceiros.',
+        termsText: 'Ao acessar esta página e adquirir nossos produtos ou treinamentos, você concorda que o conteúdo disponibilizado é de uso pessoal e intransferível. É proibida a reprodução, distribuição ou revenda sem autorização prévia por escrito.',
+        contactText: 'Em caso de dúvidas sobre seu pedido, acesso ou suporte técnico, entre em contato com nossa equipe oficial através do e-mail informado no rodapé. Nosso prazo médio de resposta é de até 24 horas úteis.'
+      },
+      'es': {
+        topBarText: 'ATENCIÓN: Mira este video hasta el final antes de que salga del aire',
+        preHeadText: 'DESCUBRIMIENTO REVELADO',
+        headline: 'El Método Simple de 3 Pasos Para *Transformar Tus Resultados* Esta Misma Semana',
+        subheadline: 'Sin gastar fortunas ni seguir rutinas complicadas. Mira la breve presentación a continuación.',
+        microcopy: '🔊 Asegúrate de que el sonido esté activado',
+        vOverlayTop: 'Tu video ya comenzó',
+        vOverlayBottom: 'Haz clic para activar el sonido',
+        ctaText: 'QUIERO ASEGURAR MI LUGAR AHORA',
+        ctaSubtext: 'Acceso inmediato • Compra 100% segura',
+        offerOldPrice: 'De $97 USD',
+        offerCurrentPrice: 'Por solo $27 USD (Pago único)',
+        offerGuarantee: 'Garantía incondicional de 7 días • Riesgo Cero',
+        privacyLabel: 'Políticas de Privacidad',
+        termsLabel: 'Términos de Uso',
+        contactLabel: 'Contacto y Aviso Legal',
+        rightsLabel: 'Todos los derechos reservados.',
+        disclaimer: 'Este sitio no está afiliado a Facebook ni a Google. Una vez que sales de estas plataformas, la responsabilidad es únicamente de nuestro sitio. Los resultados pueden variar según cada persona.',
+        privacyText: 'Respetamos tu privacidad. Los datos recopilados durante el proceso de compra se utilizan únicamente para entregar tu acceso y brindar soporte al cliente. Nunca vendemos ni compartimos tu información.',
+        termsText: 'Al utilizar este sitio web, aceptas que todo el material digital es para uso personal e intransferible. Queda prohibida su reproducción o distribución no autorizada.',
+        contactText: 'Si tienes preguntas sobre tu acceso o soporte, contáctanos a través del correo electrónico indicado en el pie de página. Respondemos en menos de 24 horas hábiles.'
+      },
+      'en-US': {
+        topBarText: 'WARNING: Watch this short presentation before it is taken down',
+        preHeadText: 'BREAKTHROUGH DISCOVERY',
+        headline: 'The Simple 3-Step Method To *Unlock Real Results* Starting This Week',
+        subheadline: 'Without spending a fortune or following complicated routines. Watch the brief video below.',
+        microcopy: '🔊 Make sure your sound is turned on',
+        vOverlayTop: 'Your video has already started',
+        vOverlayBottom: 'Click to unmute',
+        ctaText: 'YES! CLAIM MY SPOT NOW',
+        ctaSubtext: 'Instant access • 100% secure checkout',
+        offerOldPrice: 'Regularly $197',
+        offerCurrentPrice: 'Today Only $47 (One-time payment)',
+        offerGuarantee: '60-Day 100% Money-Back Guarantee',
+        privacyLabel: 'Privacy Policy',
+        termsLabel: 'Terms of Use',
+        contactLabel: 'Contact & Legal Notice',
+        rightsLabel: 'All rights reserved.',
+        disclaimer: 'This site is not a part of the Facebook website or Google Inc. Additionally, this site is NOT endorsed by Facebook or Google in any way. Results may vary from person to person.',
+        privacyText: 'We take your privacy seriously. Any information collected during checkout is used strictly to fulfill your order, deliver digital access, and provide customer support. We never sell or rent your personal data.',
+        termsText: 'By accessing this website and purchasing our digital materials, you agree that all content is licensed for personal use only. Unauthorized sharing or redistribution is strictly prohibited.',
+        contactText: 'For order inquiries or technical support, please reach out to our support team via the email address listed in the footer. We typically respond within 1 business day.'
+      },
+      'fr': {
+        topBarText: 'ATTENTION : Regardez cette vidéo jusqu’à la fin avant sa suppression',
+        preHeadText: 'DÉCOUVERTE RÉVÉLÉE',
+        headline: 'La Méthode Simple en 3 Étapes Pour *Transformer Vos Résultats* Dès Cette Semaine',
+        subheadline: 'Sans dépenser une fortune ni suivre de routines complexes. Regardez la présentation ci-dessous.',
+        microcopy: '🔊 Vérifiez que le son de votre appareil est activé',
+        vOverlayTop: 'Votre vidéo a déjà commencé',
+        vOverlayBottom: 'Cliquez pour activer le son',
+        ctaText: 'JE VEUX RÉSERVER MA PLACE MAINTENANT',
+        ctaSubtext: 'Accès immédiat • Paiement 100% sécurisé',
+        offerOldPrice: 'Au lieu de 197 €',
+        offerCurrentPrice: 'Seulement 47 € aujourd’hui',
+        offerGuarantee: 'Garantie satisfait ou remboursé de 14 jours',
+        privacyLabel: 'Politique de Confidentialité',
+        termsLabel: 'Conditions d’Utilisation',
+        contactLabel: 'Contact & Mentions Légales',
+        rightsLabel: 'Tous droits réservés.',
+        disclaimer: 'Ce site n’est pas affilié à Facebook ou Google. Les résultats peuvent varier d’une personne à l’autre.',
+        privacyText: 'Nous protégeons vos données personnelles. Les informations recueillies lors de votre commande servent uniquement à vous fournir l’accès au produit et au support client.',
+        termsText: 'Tout le contenu proposé sur ce site est réservé à un usage strictement personnel. Toute reproduction est interdite.',
+        contactText: 'Pour toute question, contactez notre équipe via l’adresse e-mail indiquée en bas de page.'
+      },
+      'de': {
+        topBarText: 'ACHTUNG: Sehen Sie sich dieses Video bis zum Ende an, bevor es offline geht',
+        preHeadText: 'NEUE ENTDECKUNG ENTHÜLLT',
+        headline: 'Die Einfache 3-Schritte-Methode Für *Messbare Ergebnisse* Noch In Dieser Woche',
+        subheadline: 'Ohne ein Vermögen auszugeben oder komplizierte Routinen. Sehen Sie sich das kurze Video an.',
+        microcopy: '🔊 Bitte stellen Sie sicher, dass Ihr Ton eingeschaltet ist',
+        vOverlayTop: 'Ihr Video hat bereits begonnen',
+        vOverlayBottom: 'Klicken Sie, um den Ton einzuschalten',
+        ctaText: 'JETZT MEINEN PLATZ SICHERN',
+        ctaSubtext: 'Sofortiger Zugang • 100% sicherer Checkout',
+        offerOldPrice: 'Statt 197 €',
+        offerCurrentPrice: 'Heute nur 47 € (Einmalzahlung)',
+        offerGuarantee: '14 Tage Geld-zurück-Garantie',
+        privacyLabel: 'Datenschutzerklärung',
+        termsLabel: 'Nutzungsbedingungen',
+        contactLabel: 'Kontakt & Impressum',
+        rightsLabel: 'Alle Rechte vorbehalten.',
+        disclaimer: 'Diese Website steht in keiner Verbindung zu Facebook oder Google. Ergebnisse können individuell variieren.',
+        privacyText: 'Wir schützen Ihre Privatsphäre. Ihre Daten werden ausschließlich zur Bestellabwicklung und Kundenbetreuung verwendet.',
+        termsText: 'Alle Inhalte dieser Seite sind nur für den persönlichen Gebrauch bestimmt.',
+        contactText: 'Bei Fragen erreichen Sie unseren Support über die im Footer angegebene E-Mail-Adresse.'
+      }
+    };
+
+    // Presets de Design
+    const THEME_PRESETS = {
+      'dark-ultra': {
+        bgColor: '#09090b',
+        titleColor: '#ffffff',
+        subColor: '#a1a1aa',
+        highlightColor: '#10b981',
+        ctaBgColor: '#10b981',
+        ctaTextColor: '#09090b',
+        barColor: '#10b981',
+        isDark: true
+      },
+      'clean-clinical': {
+        bgColor: '#f8fafc',
+        titleColor: '#0f172a',
+        subColor: '#475569',
+        highlightColor: '#0284c7',
+        ctaBgColor: '#16a34a',
+        ctaTextColor: '#ffffff',
+        barColor: '#0284c7',
+        isDark: false
+      },
+      'luxury-gold': {
+        bgColor: '#0c0a09',
+        titleColor: '#fafaf9',
+        subColor: '#a8a29e',
+        highlightColor: '#eab308',
+        ctaBgColor: '#eab308',
+        ctaTextColor: '#0c0a09',
+        barColor: '#eab308',
+        isDark: true
+      },
+      'purple-modern': {
+        bgColor: '#13091f',
+        titleColor: '#ffffff',
+        subColor: '#d8b4fe',
+        highlightColor: '#ec4899',
+        ctaBgColor: '#ec4899',
+        ctaTextColor: '#ffffff',
+        barColor: '#ec4899',
+        isDark: true
+      },
+      'minimal-direct': {
+        bgColor: '#ffffff',
+        titleColor: '#111827',
+        subColor: '#374151',
+        highlightColor: '#dc2626',
+        ctaBgColor: '#dc2626',
+        ctaTextColor: '#ffffff',
+        barColor: '#dc2626',
+        isDark: false
+      }
+    };
+
+    // Estado Principal da Página VSL
+    let state = {
+      projectName: 'Minha Página VSL 01',
+      lang: 'pt-BR',
+      themeId: 'dark-ultra',
+      bgColor: '#09090b',
+      titleColor: '#ffffff',
+      subColor: '#a1a1aa',
+      highlightColor: '#10b981',
+      ctaBgColor: '#10b981',
+      ctaTextColor: '#09090b',
+      barColor: '#10b981',
+      fontFamily: 'Inter',
+      maxWidth: '860px',
+
+      // Copy
+      topBarEnabled: true,
+      topBarText: I18N['pt-BR'].topBarText,
+      preHeadEnabled: true,
+      preHeadText: I18N['pt-BR'].preHeadText,
+      headline: I18N['pt-BR'].headline,
+      headlineSize: 'md',
+      subheadline: I18N['pt-BR'].subheadline,
+      subPosition: 'above',
+      subSize: '18px',
+      microcopy: I18N['pt-BR'].microcopy,
+
+      // Video
+      videoType: 'direct', // 'direct' | 'embed'
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      videoEmbed: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      aspectRatio: '16:9',
+      vAutoplay: true,
+      vOverlayTop: I18N['pt-BR'].vOverlayTop,
+      vOverlayBottom: I18N['pt-BR'].vOverlayBottom,
+      vSmartBar: true,
+      vAntiSkip: true,
+
+      // CTA & Oferta
+      ctaText: I18N['pt-BR'].ctaText,
+      ctaSubtext: I18N['pt-BR'].ctaSubtext,
+      ctaUrl: 'https://pay.cakto.com.br/exemplo-checkout',
+      ctaNewTab: false,
+      ctaPassUtm: true,
+      ctaPulse: true,
+      ctaShimmer: true,
+      ctaNeon: true,
+      ctaSize: 'lg',
+      ctaRadius: '14px',
+      ctaDelay: 0,
+      offerBlockEnabled: true,
+      offerOldPrice: I18N['pt-BR'].offerOldPrice,
+      offerCurrentPrice: I18N['pt-BR'].offerCurrentPrice,
+      offerGuarantee: I18N['pt-BR'].offerGuarantee,
+
+      // Footer & Policies
+      brandName: 'Instituto Alta Performance Digital',
+      brandDoc: '42.198.765/0001-10',
+      supportEmail: 'suporte@suaempresa.com.br',
+      disclaimer: I18N['pt-BR'].disclaimer,
+      privacyText: I18N['pt-BR'].privacyText,
+      termsText: I18N['pt-BR'].termsText,
+      contactText: I18N['pt-BR'].contactText
+    };
+
+    let hlsInstance = null;
+    let forceShowCta = false;
+
+    // =====================================================================
+    // INICIALIZAÇÃO & SINCRONIZAÇÃO DE INPUTS
+    // =====================================================================
+    function initApp() {
+      renderColorPickers();
+      syncAllInputsFromState();
+      renderLivePreview();
+    }
+
+    function renderColorPickers() {
+      const fields = [
+        { key: 'bgColor', label: 'Fundo da Página' },
+        { key: 'titleColor', label: 'Cor do Título' },
+        { key: 'subColor', label: 'Cor do Subtítulo' },
+        { key: 'highlightColor', label: 'Destaque (*palavra*)' },
+        { key: 'ctaBgColor', label: 'Fundo Botão CTA' },
+        { key: 'ctaTextColor', label: 'Texto Botão CTA' },
+        { key: 'barColor', label: 'Barra do Vídeo' }
+      ];
+
+      const grid = document.getElementById('color-pickers-grid');
+      grid.innerHTML = fields.map(f => `
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-2 flex items-center gap-2">
+          <input type="color" id="cp-${f.key}" value="${state[f.key]}" oninput="updateColorField('${f.key}', this.value)" class="w-7 h-7 rounded-lg shrink-0" />
+          <div class="min-w-0 flex-1">
+            <span class="block text-[10px] text-zinc-400 truncate">${f.label}</span>
+            <input type="text" id="hex-${f.key}" value="${state[f.key]}" oninput="updateColorHexField('${f.key}', this.value)" class="w-full bg-transparent text-[11px] font-mono text-white uppercase outline-none" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateColorField(key, val) {
+      state[key] = val;
+      const hexInp = document.getElementById('hex-' + key);
+      if (hexInp) hexInp.value = val;
+      renderLivePreview();
+    }
+
+    function updateColorHexField(key, val) {
+      if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+        state[key] = val;
+        const cpInp = document.getElementById('cp-' + key);
+        if (cpInp) cpInp.value = val;
+        renderLivePreview();
+      }
+    }
+
+    function syncAllInputsFromState() {
+      document.getElementById('project-name-input').value = state.projectName;
+      document.getElementById('inp-lang').value = state.lang;
+      document.getElementById('inp-font').value = state.fontFamily;
+      document.getElementById('inp-maxwidth').value = state.maxWidth;
+
+      // Colors
+      ['bgColor', 'titleColor', 'subColor', 'highlightColor', 'ctaBgColor', 'ctaTextColor', 'barColor'].forEach(k => {
+        const cp = document.getElementById('cp-' + k);
+        const hx = document.getElementById('hex-' + k);
+        if (cp) cp.value = state[k];
+        if (hx) hx.value = state[k];
+      });
+
+      // Copy
+      document.getElementById('inp-topbar-enabled').checked = state.topBarEnabled;
+      document.getElementById('inp-topbar-text').value = state.topBarText;
+      document.getElementById('inp-prehead-enabled').checked = state.preHeadEnabled;
+      document.getElementById('inp-prehead-text').value = state.preHeadText;
+      document.getElementById('inp-headline').value = state.headline;
+      document.getElementById('inp-headline-size').value = state.headlineSize;
+      document.getElementById('inp-subheadline').value = state.subheadline;
+      document.getElementById('inp-sub-pos').value = state.subPosition;
+      document.getElementById('inp-sub-size').value = state.subSize;
+      document.getElementById('inp-microcopy').value = state.microcopy;
+
+      // Video
+      setVideoType(state.videoType, false);
+      document.getElementById('inp-video-url').value = state.videoUrl;
+      document.getElementById('inp-video-embed').value = state.videoEmbed;
+      setAspectRatio(state.aspectRatio, false);
+      document.getElementById('inp-v-autoplay').checked = state.vAutoplay;
+      document.getElementById('inp-v-ovtop').value = state.vOverlayTop;
+      document.getElementById('inp-v-ovbot').value = state.vOverlayBottom;
+      document.getElementById('inp-v-smartbar').checked = state.vSmartBar;
+      document.getElementById('inp-v-antiskip').checked = state.vAntiSkip;
+
+      // CTA
+      document.getElementById('inp-cta-text').value = state.ctaText;
+      document.getElementById('inp-cta-subtext').value = state.ctaSubtext;
+      document.getElementById('inp-cta-url').value = state.ctaUrl;
+      document.getElementById('inp-cta-newtab').checked = state.ctaNewTab;
+      document.getElementById('inp-cta-utm').checked = state.ctaPassUtm;
+      document.getElementById('inp-cta-pulse').checked = state.ctaPulse;
+      document.getElementById('inp-cta-shimmer').checked = state.ctaShimmer;
+      document.getElementById('inp-cta-neon').checked = state.ctaNeon;
+      document.getElementById('inp-cta-size').value = state.ctaSize;
+      document.getElementById('inp-cta-radius').value = state.ctaRadius;
+      document.getElementById('inp-cta-delay').value = state.ctaDelay;
+      document.getElementById('inp-offer-enabled').checked = state.offerBlockEnabled;
+      document.getElementById('inp-offer-old').value = state.offerOldPrice;
+      document.getElementById('inp-offer-current').value = state.offerCurrentPrice;
+      document.getElementById('inp-offer-guarantee').value = state.offerGuarantee;
+
+      // Footer
+      document.getElementById('inp-brand-name').value = state.brandName;
+      document.getElementById('inp-brand-doc').value = state.brandDoc;
+      document.getElementById('inp-support-email').value = state.supportEmail;
+      document.getElementById('inp-disclaimer').value = state.disclaimer;
+      document.getElementById('inp-policy-privacy').value = state.privacyText;
+      document.getElementById('inp-policy-terms').value = state.termsText;
+      document.getElementById('inp-policy-contact').value = state.contactText;
+    }
+
+    function updateState(key, value) {
+      state[key] = value;
+      if (key === 'ctaDelay') {
+        forceShowCta = false;
+      }
+      renderLivePreview();
+    }
+
+    // =====================================================================
+    // ABAS DO EDITOR & DISPOSITIVO DE PREVIEW
+    // =====================================================================
+    function switchEditorTab(tabKey) {
+      document.querySelectorAll('.editor-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('panel-' + tabKey).classList.remove('hidden');
+
+      document.querySelectorAll('.editor-tab').forEach(btn => {
+        btn.classList.remove('bg-zinc-800', 'text-white', 'font-semibold');
+        btn.classList.add('text-zinc-400', 'font-medium');
+      });
+      const activeBtn = document.getElementById('etab-' + tabKey);
+      activeBtn.classList.add('bg-zinc-800', 'text-white', 'font-semibold');
+      activeBtn.classList.remove('text-zinc-400', 'font-medium');
+    }
+
+    function setPreviewDevice(device) {
+      const frame = document.getElementById('preview-browser-frame');
+      const btnDesk = document.getElementById('btn-device-desktop');
+      const btnMob = document.getElementById('btn-device-mobile');
+      const label = document.getElementById('preview-size-label');
+
+      if (device === 'mobile') {
+        frame.style.maxWidth = '390px';
+        btnMob.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition-all';
+        btnDesk.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all';
+        label.textContent = '(Mobile 390px)';
+      } else {
+        frame.style.maxWidth = '100%';
+        btnDesk.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition-all';
+        btnMob.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all';
+        label.textContent = '(Desktop 100%)';
+      }
+    }
+
+    // =====================================================================
+    // TROCA DE IDIOMA & PRESETS DE TEMA
+    // =====================================================================
+    function changeLanguage(newLang) {
+      const prevDict = I18N[state.lang] || I18N['pt-BR'];
+      const nextDict = I18N[newLang] || I18N['pt-BR'];
+      state.lang = newLang;
+
+      // Atualiza campos que ainda estavam com o texto padrão do idioma anterior
+      const translatableKeys = [
+        'topBarText', 'preHeadText', 'headline', 'subheadline', 'microcopy',
+        'vOverlayTop', 'vOverlayBottom', 'ctaText', 'ctaSubtext',
+        'offerOldPrice', 'offerCurrentPrice', 'offerGuarantee',
+        'disclaimer', 'privacyText', 'termsText', 'contactText'
+      ];
+
+      translatableKeys.forEach(k => {
+        if (!state[k] || state[k].trim() === prevDict[k].trim()) {
+          state[k] = nextDict[k];
+        }
+      });
+
+      syncAllInputsFromState();
+      renderLivePreview();
+      showToast(`Idioma alterado para ${newLang.toUpperCase()}!`, 'info');
+    }
+
+    function applyThemePreset(themeId) {
+      const preset = THEME_PRESETS[themeId];
+      if (!preset) return;
+      state.themeId = themeId;
+      state.bgColor = preset.bgColor;
+      state.titleColor = preset.titleColor;
+      state.subColor = preset.subColor;
+      state.highlightColor = preset.highlightColor;
+      state.ctaBgColor = preset.ctaBgColor;
+      state.ctaTextColor = preset.ctaTextColor;
+      state.barColor = preset.barColor;
+
+      document.querySelectorAll('.theme-preset-btn').forEach(btn => {
+        btn.className = 'theme-preset-btn flex items-center justify-between p-3 rounded-xl border border-zinc-800 bg-zinc-950/70 hover:border-zinc-700 text-left transition-all';
+      });
+      const activeBtn = document.getElementById('theme-btn-' + themeId);
+      if (activeBtn) {
+        activeBtn.className = 'theme-preset-btn flex items-center justify-between p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-left transition-all';
+      }
+
+      syncAllInputsFromState();
+      renderLivePreview();
+    }
+
+    // =====================================================================
+    // CONTROLES DE VÍDEO NO EDITOR
+    // =====================================================================
+    function setVideoType(type, shouldRender = true) {
+      state.videoType = type;
+      const btnDirect = document.getElementById('vtype-direct');
+      const btnEmbed = document.getElementById('vtype-embed');
+      const boxDirect = document.getElementById('vsource-direct-box');
+      const boxEmbed = document.getElementById('vsource-embed-box');
+      const smartCard = document.getElementById('vsl-smart-controls-card');
+
+      if (type === 'direct') {
+        btnDirect.className = 'py-2 px-2 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition-all';
+        btnEmbed.className = 'py-2 px-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all';
+        boxDirect.classList.remove('hidden');
+        boxEmbed.classList.add('hidden');
+        smartCard.classList.remove('opacity-50');
+      } else {
+        btnEmbed.className = 'py-2 px-2 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition-all';
+        btnDirect.className = 'py-2 px-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all';
+        boxEmbed.classList.remove('hidden');
+        boxDirect.classList.add('hidden');
+        smartCard.classList.add('opacity-50');
+      }
+
+      if (shouldRender) renderLivePreview();
+    }
+
+    function setAspectRatio(ratio, shouldRender = true) {
+      state.aspectRatio = ratio;
+      ['16:9', '9:16', '1:1'].forEach(r => {
+        const btn = document.getElementById('ar-' + r.replace(':', '-'));
+        if (!btn) return;
+        if (r === ratio) {
+          btn.className = 'ar-btn py-2 px-2 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-300 text-xs font-semibold';
+        } else {
+          btn.className = 'ar-btn py-2 px-2 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-400 text-xs font-medium';
+        }
+      });
+      if (shouldRender) renderLivePreview();
+    }
+
+    function loadSampleVideo(kind) {
+      const url = kind === 'hls'
+        ? 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'
+        : 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+      state.videoUrl = url;
+      document.getElementById('inp-video-url').value = url;
+      renderLivePreview();
+      showToast(`Vídeo demo (${kind.toUpperCase()}) carregado!`, 'info');
+    }
+
+    function forceRevealCtaInPreview() {
+      forceShowCta = true;
+      const ctaArea = document.getElementById('lp-cta-section');
+      const delayNotice = document.getElementById('lp-delay-notice');
+      if (ctaArea) ctaArea.classList.remove('hidden');
+      if (delayNotice) delayNotice.classList.add('hidden');
+      showToast('Delay simulado! Bloco CTA revelado no preview.', 'success');
+    }
+
+    function resetPreviewSimulation() {
+      forceShowCta = false;
+      renderLivePreview();
+      showToast('Simulação da página reiniciada.', 'info');
+    }
+
+    // =====================================================================
+    // RENDERIZAÇÃO DO LIVE PREVIEW (PÁGINA VSL COMPLETA)
+    // =====================================================================
+    function formatHeadlineHtml(rawText, highlightColor) {
+      const escaped = escapeHtml(rawText || '');
+      return escaped.replace(/\*([^*]+)\*/g, `<span style="color:${highlightColor};">$1</span>`);
+    }
+
+    function isLightColor(hex) {
+      const c = hex.replace('#', '');
+      if (c.length !== 6) return false;
+      const r = parseInt(c.substr(0, 2), 16);
+      const g = parseInt(c.substr(2, 2), 16);
+      const b = parseInt(c.substr(4, 2), 16);
+      const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+      return brightness > 155;
+    }
+
+    function parseEmbedSource(input) {
+      const trimmed = (input || '').trim();
+      if (!trimmed) return '';
+      if (trimmed.startsWith('<iframe')) return trimmed;
+      // Converter links comuns do YouTube/Vimeo em embed
+      const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}?rel=0&modestbranding=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch) {
+        return `<iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      }
+      return `<iframe src="${escapeHtml(trimmed)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    }
+
+    function renderLivePreview() {
+      const root = document.getElementById('live-page-root');
+      const dict = I18N[state.lang] || I18N['pt-BR'];
+      const lightBg = isLightColor(state.bgColor);
+      const borderSubtle = lightBg ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.09)';
+      const cardSurface = lightBg ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.04)';
+
+      root.style.backgroundColor = state.bgColor;
+      root.style.color = state.titleColor;
+      root.style.fontFamily = `'${state.fontFamily}', sans-serif`;
+
+      // Tamanhos de Headline
+      const headSizes = {
+        sm: 'clamp(1.35rem, 3vw, 1.85rem)',
+        md: 'clamp(1.65rem, 3.8vw, 2.35rem)',
+        lg: 'clamp(1.95rem, 4.5vw, 2.75rem)'
+      };
+
+      // Proporção do Player
+      let ratioPadding = '56.25%';
+      let videoMaxW = '100%';
+      if (state.aspectRatio === '9:16') {
+        ratioPadding = '177.78%';
+        videoMaxW = '340px';
+      } else if (state.aspectRatio === '1:1') {
+        ratioPadding = '100%';
+        videoMaxW = '480px';
+      }
+
+      // Tamanho do Botão CTA
+      const ctaPadding = state.ctaSize === 'sm' ? '14px 24px' : (state.ctaSize === 'xl' ? '22px 42px' : '18px 34px');
+      const ctaFont = state.ctaSize === 'sm' ? '15px' : (state.ctaSize === 'xl' ? '20px' : '17px');
+      const ctaShadow = state.ctaNeon ? `0 12px 32px -4px ${state.ctaBgColor}88` : '0 10px 25px rgba(0,0,0,0.25)';
+
+      const showCtaInitially = (state.ctaDelay <= 0) || forceShowCta;
+
+      const subheadlineHtml = state.subheadline.trim() ? `
+        <p style="color:${state.subColor};font-size:${state.subSize};line-height:1.55;max-width:720px;margin:0 auto;">
+          ${escapeHtml(state.subheadline)}
+        </p>
+      ` : '';
+
+      root.innerHTML = `
+        <!-- 1. TOP URGENCY BAR -->
+        ${state.topBarEnabled && state.topBarText.trim() ? `
+          <div style="background-color:${state.highlightColor};color:${isLightColor(state.highlightColor) ? '#09090b' : '#ffffff'};padding:10px 16px;text-align:center;font-size:12px;font-weight:800;letter-spacing:0.03em;">
+            ${escapeHtml(state.topBarText)}
+          </div>
+        ` : ''}
+
+        <!-- 2. HERO & VSL SECTION -->
+        <div style="width:100%;max-width:${state.maxWidth};margin:0 auto;padding:28px 18px 40px;text-align:center;flex:1;">
+
+          <!-- Pre-Headline Tag -->
+          ${state.preHeadEnabled && state.preHeadText.trim() ? `
+            <div style="display:inline-block;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;background:${state.highlightColor}1f;color:${state.highlightColor};border:1px solid ${state.highlightColor}44;">
+              ${escapeHtml(state.preHeadText)}
+            </div>
+          ` : ''}
+
+          <!-- Headline -->
+          <h1 style="color:${state.titleColor};font-size:${headSizes[state.headlineSize]};font-weight:900;line-height:1.18;letter-spacing:-0.02em;margin:0 0 14px;">
+            ${formatHeadlineHtml(state.headline, state.highlightColor)}
+          </h1>
+
+          <!-- Subheadline (If Above) -->
+          ${state.subPosition === 'above' ? `<div style="margin-bottom:22px;">${subheadlineHtml}</div>` : ''}
+
+          <!-- VIDEO PLAYER CONTAINER -->
+          <div style="width:100%;max-width:${videoMaxW};margin:0 auto;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 50px -12px rgba(0,0,0,0.55);border:1px solid ${borderSubtle};position:relative;">
+            <div style="position:relative;padding-bottom:${ratioPadding};height:0;">
+              ${state.videoType === 'direct' ? `
+                <video id="lp-video-el" playsinline webkit-playsinline ${state.vAutoplay ? 'autoplay muted' : ''} preload="auto"
+                  style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;cursor:pointer;"></video>
+
+                <!-- Unmute Pulsing Overlay -->
+                <div id="lp-unmute-overlay" onclick="lpUnmuteRestart()"
+                  style="display:${state.vAutoplay ? 'flex' : 'none'};position:absolute;inset:0;z-index:20;align-items:center;justify-content:center;background:rgba(0,0,0,0.38);cursor:pointer;padding:16px;">
+                  <div class="vsl-sound-pulse" style="background:${state.ctaBgColor};color:${state.ctaTextColor};padding:18px 26px;border-radius:16px;text-align:center;border:2px solid rgba(255,255,255,0.85);max-width:290px;">
+                    <div style="font-weight:900;font-size:15px;margin-bottom:6px;">${escapeHtml(state.vOverlayTop)}</div>
+                    <div style="display:flex;justify-content:center;margin:8px 0;">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                    </div>
+                    <div style="font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;">${escapeHtml(state.vOverlayBottom)}</div>
+                  </div>
+                </div>
+
+                <!-- Smart Progress Bar -->
+                <div style="position:absolute;bottom:0;left:0;right:0;height:7px;background:rgba(255,255,255,0.22);z-index:30;">
+                  <div id="lp-progress-bar" style="height:100%;width:0%;background:${state.barColor};transition:width 0.15s ease-out;"></div>
+                </div>
+              ` : `
+                <div style="position:absolute;inset:0;">
+                  ${parseEmbedSource(state.videoEmbed)}
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Micro-copy below video -->
+          ${state.microcopy.trim() ? `
+            <p style="color:${state.subColor};font-size:12px;font-weight:600;margin-top:12px;opacity:0.9;">
+              ${escapeHtml(state.microcopy)}
+            </p>
+          ` : ''}
+
+          <!-- Subheadline (If Below) -->
+          ${state.subPosition === 'below' ? `<div style="margin-top:18px;">${subheadlineHtml}</div>` : ''}
+
+          <!-- Delay Indicator Notice (Only visible in preview while waiting for delay) -->
+          ${!showCtaInitially ? `
+            <div id="lp-delay-notice" style="margin-top:24px;padding:10px 16px;border-radius:12px;background:${cardSurface};border:1px dashed ${borderSubtle};display:inline-flex;align-items:center;gap:8px;font-size:12px;color:${state.subColor};">
+              <span>⏳</span>
+              <span>Botão CTA oculto pelo Delay de Pitch (<strong id="lp-delay-counter">${state.ctaDelay}s</strong> restantes)</span>
+            </div>
+          ` : ''}
+
+          <!-- 3. CTA & OFFER BLOCK (SYNCHRONIZED WITH DELAY) -->
+          <div id="lp-cta-section" class="${showCtaInitially ? '' : 'hidden'}" style="margin-top:28px;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <a href="${escapeHtml(state.ctaUrl)}" onclick="event.preventDefault(); showToast('Preview: Clique no botão CTA testado com sucesso!', 'success')"
+                class="${state.ctaPulse ? 'animate-cta-pulse' : ''}"
+                style="position:relative;overflow:hidden;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:540px;background:${state.ctaBgColor};color:${state.ctaTextColor};padding:${ctaPadding};border-radius:${state.ctaRadius};text-decoration:none;box-shadow:${ctaShadow};transition:transform 0.2s;">
+                ${state.ctaShimmer ? '<span class="cta-shimmer-bar"></span>' : ''}
+                <span style="font-weight:900;font-size:${ctaFont};line-height:1.2;letter-spacing:0.01em;">
+                  ${escapeHtml(state.ctaText)}
+                </span>
+                ${state.ctaSubtext.trim() ? `
+                  <span style="font-size:12px;font-weight:600;opacity:0.88;margin-top:4px;">
+                    ${escapeHtml(state.ctaSubtext)}
+                  </span>
+                ` : ''}
+              </a>
+
+              <!-- Offer & Guarantee Box -->
+              ${state.offerBlockEnabled ? `
+                <div style="margin-top:18px;padding:16px 20px;border-radius:14px;background:${cardSurface};border:1px solid ${borderSubtle};width:100%;max-width:540px;text-align:center;">
+                  ${state.offerOldPrice.trim() ? `
+                    <div style="font-size:13px;color:${state.subColor};text-decoration:line-through;opacity:0.8;">
+                      ${escapeHtml(state.offerOldPrice)}
+                    </div>
+                  ` : ''}
+                  ${state.offerCurrentPrice.trim() ? `
+                    <div style="font-size:18px;font-weight:800;color:${state.titleColor};margin:3px 0 8px;">
+                      ${escapeHtml(state.offerCurrentPrice)}
+                    </div>
+                  ` : ''}
+                  ${state.offerGuarantee.trim() ? `
+                    <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:${state.highlightColor};">
+                      <span>🛡️</span>
+                      <span>${escapeHtml(state.offerGuarantee)}</span>
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4. FOOTER & LEGAL MODALS -->
+        <footer style="border-top:1px solid ${borderSubtle};padding:26px 18px;text-align:center;font-size:11px;color:${state.subColor};background:${cardSurface};">
+          <div style="max-width:760px;margin:0 auto;space-y:10px;">
+            <div style="font-weight:700;color:${state.titleColor};margin-bottom:6px;">
+              ${escapeHtml(state.brandName)} ${state.brandDoc.trim() ? `• ${escapeHtml(state.brandDoc)}` : ''}
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:12px;font-weight:600;">
+              <a href="#privacidade" onclick="event.preventDefault(); openLegalPreviewModal('privacy')" style="color:${state.titleColor};text-decoration:underline;cursor:pointer;">
+                ${dict.privacyLabel}
+              </a>
+              <span>•</span>
+              <a href="#termos" onclick="event.preventDefault(); openLegalPreviewModal('terms')" style="color:${state.titleColor};text-decoration:underline;cursor:pointer;">
+                ${dict.termsLabel}
+              </a>
+              <span>•</span>
+              <a href="#contato" onclick="event.preventDefault(); openLegalPreviewModal('contact')" style="color:${state.titleColor};text-decoration:underline;cursor:pointer;">
+                ${dict.contactLabel}
+              </a>
+            </div>
+
+            ${state.supportEmail.trim() ? `
+              <div style="margin-bottom:10px;">Suporte: <strong>${escapeHtml(state.supportEmail)}</strong></div>
+            ` : ''}
+
+            <p style="line-height:1.5;opacity:0.75;max-width:680px;margin:0 auto 10px;">
+              ${escapeHtml(state.disclaimer)}
+            </p>
+
+            <div style="opacity:0.65;">
+              © ${new Date().getFullYear()} ${escapeHtml(state.brandName)} — ${dict.rightsLabel}
+            </div>
+          </div>
+        </footer>
+      `;
+
+      // Inicializar comportamento do vídeo direto no preview
+      if (state.videoType === 'direct') {
+        initPreviewDirectVideo();
+      }
+    }
+
+    function initPreviewDirectVideo() {
+      const vid = document.getElementById('lp-video-el');
+      if (!vid) return;
+
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+
+      const url = (state.videoUrl || '').trim();
+      if (!url) return;
+
+      if (url.includes('.m3u8') && Hls.isSupported()) {
+        hlsInstance = new Hls();
+        hlsInstance.loadSource(url);
+        hlsInstance.attachMedia(vid);
+      } else {
+        vid.src = url;
+      }
+
+      if (!state.vAntiSkip) {
+        vid.controls = true;
+      }
+
+      vid.addEventListener('click', () => {
+        const ov = document.getElementById('lp-unmute-overlay');
+        if (ov && ov.style.display !== 'none') {
+          lpUnmuteRestart();
+          return;
+        }
+        if (vid.paused) vid.play();
+        else vid.pause();
+      });
+
+      vid.addEventListener('timeupdate', () => {
+        const bar = document.getElementById('lp-progress-bar');
+        const duration = vid.duration || 30;
+        const r = vid.currentTime / duration;
+        const pct = state.vSmartBar ? (1 - Math.pow(1 - r, 2.6)) * 100 : (r * 100);
+        if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+        // Checar Delay do Pitch
+        if (state.ctaDelay > 0 && !forceShowCta) {
+          const remaining = Math.max(0, Math.ceil(state.ctaDelay - vid.currentTime));
+          const counter = document.getElementById('lp-delay-counter');
+          if (counter) counter.textContent = `${remaining}s`;
+
+          if (vid.currentTime >= state.ctaDelay) {
+            const ctaArea = document.getElementById('lp-cta-section');
+            const notice = document.getElementById('lp-delay-notice');
+            if (ctaArea) ctaArea.classList.remove('hidden');
+            if (notice) notice.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    function lpUnmuteRestart() {
+      const vid = document.getElementById('lp-video-el');
+      const ov = document.getElementById('lp-unmute-overlay');
+      if (ov) ov.style.display = 'none';
+      if (vid) {
+        vid.muted = false;
+        vid.currentTime = 0;
+        vid.play();
+      }
+    }
+
+    // =====================================================================
+    // MODAIS LEGAIS NO PREVIEW
+    // =====================================================================
+    function openLegalPreviewModal(type) {
+      const dict = I18N[state.lang] || I18N['pt-BR'];
+      const titleEl = document.getElementById('legal-modal-title');
+      const bodyEl = document.getElementById('legal-modal-body');
+
+      if (type === 'privacy') {
+        titleEl.textContent = dict.privacyLabel;
+        bodyEl.textContent = state.privacyText;
+      } else if (type === 'terms') {
+        titleEl.textContent = dict.termsLabel;
+        bodyEl.textContent = state.termsText;
+      } else {
+        titleEl.textContent = dict.contactLabel;
+        bodyEl.textContent = `${state.contactText}\n\n${state.brandName} ${state.brandDoc ? '— ' + state.brandDoc : ''}\nE-mail: ${state.supportEmail}`;
+      }
+
+      document.getElementById('legal-preview-modal').classList.remove('hidden');
+    }
+
+    function closeLegalPreviewModal() {
+      document.getElementById('legal-preview-modal').classList.add('hidden');
+    }
+
+    // =====================================================================
+    // SALVAR & CARREGAR PROJETOS (LOCALSTORAGE)
+    // =====================================================================
+    function saveProjectToStorage() {
+      try {
+        const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const existingIdx = list.findIndex(p => p.projectName === state.projectName);
+        const snapshot = {
+          ...JSON.parse(JSON.stringify(state)),
+          savedAt: new Date().toLocaleString('pt-BR')
+        };
+
+        if (existingIdx >= 0) {
+          list[existingIdx] = snapshot;
+        } else {
+          list.unshift(snapshot);
+        }
+
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+        showToast(`Projeto "${state.projectName}" salvo com sucesso!`, 'success');
+      } catch (e) {
+        showToast('Erro ao salvar projeto no navegador.', 'error');
+      }
+    }
+
+    function openProjectsModal() {
+      const listEl = document.getElementById('saved-projects-list');
+      let list = [];
+      try {
+        const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+        list = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        list = [];
+      }
+
+      if (list.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-zinc-400 text-center py-6">Nenhum projeto salvo ainda. Clique em <strong>Salvar Projeto</strong> no topo para guardar suas configurações.</p>`;
+      } else {
+        listEl.innerHTML = list.map((proj, idx) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div class="min-w-0 pr-2">
+              <p class="text-xs font-bold text-white truncate">${escapeHtml(proj.projectName)}</p>
+              <p class="text-[10px] text-zinc-500">Salvo em ${proj.savedAt || 'Hoje'} • Idioma: ${proj.lang}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="loadProjectByIndex(${idx})" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-bold">Carregar</button>
+              <button type="button" onclick="deleteProjectByIndex(${idx})" class="p-1.5 rounded-lg bg-zinc-800 hover:bg-red-500/20 text-zinc-400 hover:text-red-400">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('projects-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeProjectsModal() {
+      document.getElementById('projects-modal').classList.add('hidden');
+    }
+
+    function loadProjectByIndex(idx) {
+      try {
+        const list = JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]');
+        if (list[idx]) {
+          state = { ...state, ...list[idx] };
+          forceShowCta = false;
+          syncAllInputsFromState();
+          renderLivePreview();
+          closeProjectsModal();
+          showToast(`Projeto "${state.projectName}" carregado!`, 'success');
+        }
+      } catch (e) {
+        showToast('Erro ao carregar projeto.', 'error');
+      }
+    }
+
+    function deleteProjectByIndex(idx) {
+      try {
+        const list = JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]');
+        list.splice(idx, 1);
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+        openProjectsModal();
+        showToast('Projeto removido.', 'info');
+      } catch (e) {}
+    }
+
+    // =====================================================================
+    // GERADOR DE CÓDIGO HTML COMPLETO (ZERO DEPENDÊNCIAS, PAGESPEED 99+)
+    // =====================================================================
+    function generateStandaloneHtml() {
+      const dict = I18N[state.lang] || I18N['pt-BR'];
+      const lightBg = isLightColor(state.bgColor);
+      const borderSubtle = lightBg ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.09)';
+      const cardSurface = lightBg ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.04)';
+
+      const headSizes = {
+        sm: 'clamp(1.45rem, 3.2vw, 1.95rem)',
+        md: 'clamp(1.75rem, 4vw, 2.5rem)',
+        lg: 'clamp(2.05rem, 4.8vw, 2.95rem)'
+      };
+
+      let ratioPadding = '56.25%';
+      let videoMaxW = '100%';
+      if (state.aspectRatio === '9:16') {
+        ratioPadding = '177.78%';
+        videoMaxW = '380px';
+      } else if (state.aspectRatio === '1:1') {
+        ratioPadding = '100%';
+        videoMaxW = '520px';
+      }
+
+      const ctaPadding = state.ctaSize === 'sm' ? '14px 24px' : (state.ctaSize === 'xl' ? '22px 42px' : '18px 34px');
+      const ctaFont = state.ctaSize === 'sm' ? '16px' : (state.ctaSize === 'xl' ? '21px' : '18px');
+      const ctaShadow = state.ctaNeon ? `0 12px 32px -4px ${state.ctaBgColor}88` : '0 10px 25px rgba(0,0,0,0.25)';
+
+      const plainHeadline = (state.headline || '').replace(/\*/g, '');
+      const formattedHeadline = formatHeadlineHtml(state.headline, state.highlightColor);
+      const isHls = state.videoType === 'direct' && (state.videoUrl || '').includes('.m3u8');
+
+      const subHtml = state.subheadline.trim() ? `<p class="vsl-sub">${escapeHtml(state.subheadline)}</p>` : '';
+
+      return `<!DOCTYPE html>
+<html lang="${state.lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(plainHeadline)}</title>
+  <meta name="description" content="${escapeHtml(state.subheadline || plainHeadline)}" />
+  <meta property="og:title" content="${escapeHtml(plainHeadline)}" />
+  <meta property="og:description" content="${escapeHtml(state.subheadline)}" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(state.fontFamily)}:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  ${isHls ? '<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"><\/script>' : ''}
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: ${state.bgColor};
+      color: ${state.titleColor};
+      font-family: '${state.fontFamily}', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-bar {
+      background-color: ${state.highlightColor};
+      color: ${isLightColor(state.highlightColor) ? '#09090b' : '#ffffff'};
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .container {
       width: 100%;
-      height: 100%;
+      max-width: ${state.maxWidth};
+      margin: 0 auto;
+      padding: 32px 18px 48px;
+      text-align: center;
+      flex: 1;
+    }
+    .pre-head {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      background: ${state.highlightColor}1f;
+      color: ${state.highlightColor};
+      border: 1px solid ${state.highlightColor}44;
+    }
+    h1.vsl-title {
+      font-size: ${headSizes[state.headlineSize]};
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .vsl-sub {
+      color: ${state.subColor};
+      font-size: ${state.subSize};
+      line-height: 1.55;
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+    .video-box {
+      width: 100%;
+      max-width: ${videoMaxW};
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 24px 50px -12px rgba(0,0,0,0.55);
+      border: 1px solid ${borderSubtle};
+      position: relative;
+    }
+    .video-ratio {
+      position: relative;
+      padding-bottom: ${ratioPadding};
+      height: 0;
+    }
+    .video-ratio video, .video-ratio iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       border: 0;
     }
-
-    .cta {
+    .video-ratio video { object-fit: cover; cursor: pointer; }
+    .unmute-overlay {
+      position: absolute; inset: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.38); cursor: pointer; padding: 16px;
+    }
+    .unmute-card {
+      background: ${state.ctaBgColor};
+      color: ${state.ctaTextColor};
+      padding: 18px 26px;
+      border-radius: 16px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.85);
+      max-width: 290px;
+      box-shadow: 0 0 0 0 rgba(255,255,255,0.75);
+      animation: pulseRing 1.8s infinite cubic-bezier(0.66, 0, 0, 1);
+    }
+    @keyframes pulseRing { to { box-shadow: 0 0 0 22px rgba(255,255,255,0); } }
+    .smart-track {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 7px; background: rgba(255,255,255,0.22); z-index: 30;
+    }
+    .smart-fill {
+      height: 100%; width: 0%;
+      background: ${state.barColor};
+      transition: width 0.15s ease-out;
+    }
+    .microcopy {
+      color: ${state.subColor};
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      opacity: 0.9;
+    }
+    .cta-wrapper {
+      margin-top: 30px;
+      display: ${state.ctaDelay > 0 ? 'none' : 'flex'};
+      flex-direction: column;
+      align-items: center;
+    }
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      min-height: 62px;
-      margin-top: 36px;
-      padding: 18px 34px;
-      border-radius: 999px;
-      color: var(--branco);
-      background: linear-gradient(135deg, var(--destaque), var(--destaque-escuro));
-      box-shadow: 0 12px 30px rgba(168, 97, 82, 0.28);
-      font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: 0.055em;
+      width: 100%;
+      max-width: 540px;
+      background: ${state.ctaBgColor};
+      color: ${state.ctaTextColor};
+      padding: ${ctaPadding};
+      border-radius: ${state.ctaRadius};
       text-decoration: none;
-      text-transform: uppercase;
-      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+      box-shadow: ${ctaShadow};
+      ${state.ctaPulse ? 'animation: ctaPulse 1.8s infinite ease-in-out;' : ''}
     }
-
-    .cta svg {
-      width: 20px;
-      height: 20px;
-      flex: 0 0 auto;
-      transition: transform 180ms ease;
+    @keyframes ctaPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    .cta-shimmer {
+      position: absolute; top: 0; left: 0; width: 40%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: ctaShimmer 2.5s infinite;
     }
-
-    .cta:hover {
-      transform: translateY(-2px);
-      filter: saturate(1.08);
-      box-shadow: 0 16px 36px rgba(168, 97, 82, 0.35);
+    @keyframes ctaShimmer { 0% { transform: translateX(-100%) skewX(-20deg); } 100% { transform: translateX(250%) skewX(-20deg); } }
+    .offer-card {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: ${cardSurface};
+      border: 1px solid ${borderSubtle};
+      width: 100%;
+      max-width: 540px;
+      text-align: center;
     }
-
-    .cta:hover svg {
-      transform: translateX(4px);
+    footer {
+      border-top: 1px solid ${borderSubtle};
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 12px;
+      color: ${state.subColor};
+      background: ${cardSurface};
     }
-
-    .cta:focus-visible {
-      outline: 3px solid var(--destaque);
-      outline-offset: 5px;
+    .footer-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+      margin: 10px 0 12px; font-weight: 600;
     }
-
-    @media (max-width: 640px) {
-      .pagina {
-        padding: 36px 18px;
-      }
-
-      h1 {
-        margin-bottom: 24px;
-      }
-
-      h1 span {
-        margin-top: 10px;
-      }
-
-      .video {
-        border-radius: 14px;
-      }
-
-      .cta {
-        width: 100%;
-        margin-top: 26px;
-        padding: 18px 22px;
-        font-size: 0.84rem;
-      }
+    .footer-links button {
+      background: none; border: none; color: ${state.titleColor};
+      text-decoration: underline; cursor: pointer; font: inherit;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .cta,
-      .cta svg {
-        transition: none;
-      }
+    .disclaimer {
+      line-height: 1.55; opacity: 0.75; max-width: 680px; margin: 10px auto;
+    }
+    /* Legal Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.8); align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #ffffff; color: #18181b; border-radius: 16px;
+      max-width: 580px; width: 100%; padding: 24px; max-height: 85vh; overflow-y: auto;
+      text-align: left; box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #e4e4e7; padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .modal-close {
+      background: #f4f4f5; border: none; border-radius: 8px;
+      padding: 6px 12px; font-weight: 700; cursor: pointer;
     }
   </style>
 </head>
-
 <body>
-  <main class="pagina">
-    <section class="conteudo" aria-labelledby="titulo">
-      <h1 id="titulo">
-        Curso de Cejas
-        <span>A arte de valorizar cada olhar</span>
-      </h1>
 
-      <div class="video">
-        <iframe
-          src="https://player.vslhostpro.io/embed/vsl_aubyrg?cfg=eyJpZCI6InZzbF9hdWJ5cmciLCJ1IjoiYmxvYjpodH"
-          title="Apresentação do Curso de Cejas"
-          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-          allowfullscreen>
-        </iframe>
+  ${state.topBarEnabled && state.topBarText.trim() ? `<div class="top-bar">${escapeHtml(state.topBarText)}</div>` : ''}
+
+  <main class="container">
+    ${state.preHeadEnabled && state.preHeadText.trim() ? `<div class="pre-head">${escapeHtml(state.preHeadText)}</div>` : ''}
+
+    <h1 class="vsl-title">${formattedHeadline}</h1>
+
+    ${state.subPosition === 'above' ? subHtml : ''}
+
+    <div class="video-box">
+      <div class="video-ratio">
+        ${state.videoType === 'direct' ? `
+          <video id="vsl-player" playsinline webkit-playsinline ${state.vAutoplay ? 'autoplay muted' : ''} ${!state.vAntiSkip ? 'controls' : ''} preload="auto" src="${escapeHtml(state.videoUrl)}"></video>
+          ${state.vAutoplay ? `
+          <div id="vsl-overlay" class="unmute-overlay">
+            <div class="unmute-card">
+              <div style="font-weight:900;font-size:15px;margin-bottom:6px;">${escapeHtml(state.vOverlayTop)}</div>
+              <div style="margin:8px 0;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+              </div>
+              <div style="font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;">${escapeHtml(state.vOverlayBottom)}</div>
+            </div>
+          </div>` : ''}
+          <div class="smart-track"><div id="vsl-bar" class="smart-fill"></div></div>
+        ` : parseEmbedSource(state.videoEmbed)}
       </div>
+    </div>
 
-      <!-- Substitua o href="#" pelo link do seu checkout ou página de inscrição. -->
-      <a class="cta" href="#" aria-label="Quero garantir minha vaga no Curso de Cejas">
-        Quero garantir minha vaga
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+    ${state.microcopy.trim() ? `<p class="microcopy">${escapeHtml(state.microcopy)}</p>` : ''}
+
+    ${state.subPosition === 'below' ? `<div style="margin-top:18px;">${subHtml}</div>` : ''}
+
+    <div id="vsl-cta-area" class="cta-wrapper">
+      <a id="vsl-cta-link" href="${escapeHtml(state.ctaUrl)}" ${state.ctaNewTab ? 'target="_blank" rel="noopener"' : ''} class="cta-btn">
+        ${state.ctaShimmer ? '<span class="cta-shimmer"></span>' : ''}
+        <span style="font-weight:900;font-size:${ctaFont};line-height:1.2;">${escapeHtml(state.ctaText)}</span>
+        ${state.ctaSubtext.trim() ? `<span style="font-size:12px;font-weight:600;opacity:0.88;margin-top:4px;">${escapeHtml(state.ctaSubtext)}</span>` : ''}
       </a>
-    </section>
+
+      ${state.offerBlockEnabled ? `
+      <div class="offer-card">
+        ${state.offerOldPrice.trim() ? `<div style="font-size:13px;color:${state.subColor};text-decoration:line-through;opacity:0.8;">${escapeHtml(state.offerOldPrice)}</div>` : ''}
+        ${state.offerCurrentPrice.trim() ? `<div style="font-size:19px;font-weight:800;color:${state.titleColor};margin:4px 0 8px;">${escapeHtml(state.offerCurrentPrice)}</div>` : ''}
+        ${state.offerGuarantee.trim() ? `<div style="font-size:13px;font-weight:700;color:${state.highlightColor};">🛡️ ${escapeHtml(state.offerGuarantee)}</div>` : ''}
+      </div>` : ''}
+    </div>
   </main>
+
+  <footer>
+    <div style="font-weight:700;color:${state.titleColor};">
+      ${escapeHtml(state.brandName)} ${state.brandDoc.trim() ? `• ${escapeHtml(state.brandDoc)}` : ''}
+    </div>
+    <div class="footer-links">
+      <button type="button" onclick="openLegal('privacy')">${dict.privacyLabel}</button>
+      <span>•</span>
+      <button type="button" onclick="openLegal('terms')">${dict.termsLabel}</button>
+      <span>•</span>
+      <button type="button" onclick="openLegal('contact')">${dict.contactLabel}</button>
+    </div>
+    ${state.supportEmail.trim() ? `<div>Suporte: <strong>${escapeHtml(state.supportEmail)}</strong></div>` : ''}
+    <p class="disclaimer">${escapeHtml(state.disclaimer)}</p>
+    <div style="opacity:0.65;">© ${new Date().getFullYear()} ${escapeHtml(state.brandName)} — ${dict.rightsLabel}</div>
+  </footer>
+
+  <!-- Modal Legal -->
+  <div id="legal-modal" class="modal-backdrop" onclick="if(event.target===this)closeLegal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="legal-title" style="font-size:16px;"></strong>
+        <button type="button" class="modal-close" onclick="closeLegal()">✕</button>
+      </div>
+      <div id="legal-content" style="font-size:14px;line-height:1.6;white-space:pre-line;color:#3f3f46;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // 1. Repasse automático de parâmetros UTM para o link de checkout
+      var passUtm = ${state.ctaPassUtm ? 'true' : 'false'};
+      var ctaLink = document.getElementById('vsl-cta-link');
+      if (passUtm && ctaLink && window.location.search) {
+        try {
+          var destUrl = new URL(ctaLink.href);
+          var currentParams = new URLSearchParams(window.location.search);
+          currentParams.forEach(function(val, key) {
+            if (!destUrl.searchParams.has(key)) destUrl.searchParams.set(key, val);
+          });
+          ctaLink.href = destUrl.toString();
+        } catch (e) {}
+      }
+
+      // 2. Controle do Player VSL & Delay do Pitch
+      var video = document.getElementById('vsl-player');
+      var overlay = document.getElementById('vsl-overlay');
+      var bar = document.getElementById('vsl-bar');
+      var ctaArea = document.getElementById('vsl-cta-area');
+      var smartBar = ${state.vSmartBar ? 'true' : 'false'};
+      var delaySec = ${state.ctaDelay || 0};
+      var ctaRevealed = delaySec <= 0;
+
+      ${isHls ? `
+      if (video && window.Hls && Hls.isSupported()) {
+        var hls = new Hls();
+        hls.loadSource(${JSON.stringify(state.videoUrl)});
+        hls.attachMedia(video);
+      }` : ''}
+
+      function revealCta() {
+        if (!ctaRevealed && ctaArea) {
+          ctaArea.style.display = 'flex';
+          ctaRevealed = true;
+        }
+      }
+
+      if (overlay && video) {
+        overlay.addEventListener('click', function() {
+          video.muted = false;
+          video.currentTime = 0;
+          overlay.style.display = 'none';
+          video.play();
+        });
+      }
+
+      if (video) {
+        video.addEventListener('click', function() {
+          if (video.paused) video.play();
+          else video.pause();
+        });
+        video.addEventListener('timeupdate', function() {
+          var dur = video.duration || 30;
+          var r = video.currentTime / dur;
+          var pct = smartBar ? (1 - Math.pow(1 - r, 2.6)) * 100 : (r * 100);
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+          if (video.currentTime >= delaySec) revealCta();
+        });
+      } else if (delaySec > 0) {
+        // Fallback timer para vídeos embed (YouTube / Vimeo / Vturb)
+        setTimeout(revealCta, delaySec * 1000);
+      }
+
+      // 3. Modais de Políticas e Termos
+      var legalData = {
+        privacy: { title: ${JSON.stringify(dict.privacyLabel)}, body: ${JSON.stringify(state.privacyText)} },
+        terms: { title: ${JSON.stringify(dict.termsLabel)}, body: ${JSON.stringify(state.termsText)} },
+        contact: { title: ${JSON.stringify(dict.contactLabel)}, body: ${JSON.stringify(state.contactText + '\n\n' + state.brandName + (state.brandDoc ? ' — ' + state.brandDoc : '') + '\nE-mail: ' + state.supportEmail)} }
+      };
+
+      window.openLegal = function(key) {
+        var item = legalData[key];
+        if (!item) return;
+        document.getElementById('legal-title').textContent = item.title;
+        document.getElementById('legal-content').textContent = item.body;
+        document.getElementById('legal-modal').style.display = 'flex';
+      };
+
+      window.closeLegal = function() {
+        document.getElementById('legal-modal').style.display = 'none';
+      };
+    })();
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function openExportModal() {
+      const code = generateStandaloneHtml();
+      const textarea = document.getElementById('export-html-textarea');
+      textarea.value = code;
+      const kb = (new Blob([code]).size / 1024).toFixed(1);
+      document.getElementById('export-code-size').textContent = `${kb} KB`;
+      document.getElementById('export-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeExportModal() {
+      document.getElementById('export-modal').classList.add('hidden');
+    }
+
+    function copyGeneratedHtml() {
+      const code = document.getElementById('export-html-textarea').value;
+      const temp = document.createElement('textarea');
+      temp.value = code;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Código HTML completo copiado! Pronto para colar e hospedar.', 'success');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function downloadIndexHtml() {
+      const code = document.getElementById('export-html-textarea').value;
+      const blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Download do arquivo index.html iniciado!', 'success');
+    }
+
+    // =====================================================================
+    // UTILITÁRIOS
+    // =====================================================================
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-zinc-900 border-emerald-500/50 text-emerald-300',
+        error: 'bg-zinc-900 border-red-500/50 text-red-300',
+        info: 'bg-zinc-900 border-sky-500/50 text-sky-300'
+      };
+      el.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold transition-all duration-300 ${styles[type] || styles.success}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
 </body>
 </html>
