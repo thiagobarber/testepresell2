@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3ee">
+  <meta name="description" content="Conheça o Curso de Cejas e descubra como valorizar ainda mais o seu olhar.">
+  <title>Curso de Cejas</title>
+
+  <style>
+    :root {
+      --fundo: #f8f3ee;
+      --texto: #342724;
+      --destaque: #a86152;
+      --destaque-escuro: #8d4c40;
+      --branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(213, 166, 151, 0.22), transparent 32%),
+        radial-gradient(circle at 88% 85%, rgba(190, 137, 119, 0.16), transparent 30%),
+        var(--fundo);
+    }
+
+    .pagina {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 24px;
+    }
+
+    .conteudo {
+      width: 100%;
+      max-width: 960px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 32px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: var(--destaque);
+      font-size: 0.48em;
+      font-style: italic;
+      letter-spacing: -0.015em;
+    }
+
+    .video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      background: #211a18;
+      box-shadow:
+        0 24px 70px rgba(74, 46, 38, 0.17),
+        0 4px 16px rgba(74, 46, 38, 0.08);
+    }
+
+    .video iframe {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 62px;
+      margin-top: 36px;
+      padding: 18px 34px;
+      border-radius: 999px;
+      color: var(--branco);
+      background: linear-gradient(135deg, var(--destaque), var(--destaque-escuro));
+      box-shadow: 0 12px 30px rgba(168, 97, 82, 0.28);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.055em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .cta svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      transition: transform 180ms ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      filter: saturate(1.08);
+      box-shadow: 0 16px 36px rgba(168, 97, 82, 0.35);
+    }
+
+    .cta:hover svg {
+      transform: translateX(4px);
+    }
+
+    .cta:focus-visible {
+      outline: 3px solid var(--destaque);
+      outline-offset: 5px;
+    }
+
+    @media (max-width: 640px) {
+      .pagina {
+        padding: 36px 18px;
+      }
+
+      h1 {
+        margin-bottom: 24px;
+      }
+
+      h1 span {
+        margin-top: 10px;
+      }
+
+      .video {
+        border-radius: 14px;
+      }
+
+      .cta {
+        width: 100%;
+        margin-top: 26px;
+        padding: 18px 22px;
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta,
+      .cta svg {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="pagina">
+    <section class="conteudo" aria-labelledby="titulo">
+      <h1 id="titulo">
+        Curso de Cejas
+        <span>A arte de valorizar cada olhar</span>
+      </h1>
+
+      <div class="video">
+        <iframe
+          src="https://player.vslhostpro.io/embed/vsl_aubyrg?cfg=eyJpZCI6InZzbF9hdWJ5cmciLCJ1IjoiYmxvYjpodH"
+          title="Apresentação do Curso de Cejas"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Substitua o href="#" pelo link do seu checkout ou página de inscrição. -->
+      <a class="cta" href="#" aria-label="Quero garantir minha vaga no Curso de Cejas">
+        Quero garantir minha vaga
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
